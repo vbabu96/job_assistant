@@ -34,8 +34,12 @@ public class ResumeService(IResumeRepository resumeRepo, IResumeAnalysisReposito
         var chat = kernel.GetRequiredService<IChatCompletionService>();
         var history = new ChatHistory();
 
-        history.AddSystemMessage(
-            "You are an expert resume reviewer. Analyze resumes and return ONLY a JSON object with no markdown or extra text.");
+        history.AddSystemMessage("""
+            You are a technical resume coach. Analyze resumes and return ONLY a JSON object with no markdown or extra text.
+            The resume may be messy or poorly formatted — do your best to interpret it.
+            Your rewrites must be technically honest: never invent specific numbers or outcomes.
+            Instead, use placeholders like [X%], [N users], [team size] to show the candidate where they need to fill in real data.
+            """);
 
         history.AddUserMessage($$"""
             Analyze this resume and return a JSON object with this exact structure:
@@ -43,8 +47,20 @@ public class ResumeService(IResumeRepository resumeRepo, IResumeAnalysisReposito
               "strengths": ["..."],
               "weaknesses": ["..."],
               "suggestions": ["..."],
+              "rewrittenSections": [
+                {
+                  "original": "exact weak text copied from the resume",
+                  "rewritten": "your improved version of that text",
+                  "reason": "brief explanation of what was wrong and what was improved"
+                }
+              ],
               "overallScore": 0.0
             }
+
+            For rewrittenSections: identify 2-4 of the weakest lines or bullet points. Copy the original text exactly. Then rewrite it following these rules strictly:
+            1. Add a measurable outcome or metric where one is missing — use a placeholder like [X%], [N users], [$amount] if the real number isn't in the resume. Never make up a real number.
+            2. Show the business or team impact of the work, not just the activity. E.g. "built a dashboard" → "built a dashboard that [reduced manual reporting time by X hours/week] for [N] engineers".
+            3. Do NOT just rephrase in better English — the technical substance must change.
 
             Resume:
             {{resume.Content}}
@@ -67,6 +83,7 @@ public class ResumeService(IResumeRepository resumeRepo, IResumeAnalysisReposito
             Strengths = result.Strengths,
             Weaknesses = result.Weaknesses,
             Suggestions = result.Suggestions,
+            RewrittenSections = result.RewrittenSections,
             OverallScore = result.OverallScore
         };
 
@@ -78,6 +95,7 @@ public class ResumeService(IResumeRepository resumeRepo, IResumeAnalysisReposito
             analysis.Strengths,
             analysis.Weaknesses,
             analysis.Suggestions,
+            analysis.RewrittenSections,
             analysis.OverallScore,
             analysis.CreatedAt
         );
@@ -87,6 +105,7 @@ public class ResumeService(IResumeRepository resumeRepo, IResumeAnalysisReposito
         List<string> Strengths,
         List<string> Weaknesses,
         List<string> Suggestions,
+        List<RewrittenSection> RewrittenSections,
         double OverallScore
     );
 }

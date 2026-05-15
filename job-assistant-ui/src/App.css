@@ -289,7 +289,65 @@
 .suggestions h3 { color: #6366f1; border-color: #c7d2fe; }
 .suggestions li  { background: #eef2ff; color: #3730a3; }
 
+.rewrites h3 { color: #0f172a; border-color: #e2e8f0; }
+
+.rewrite-card {
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rewrite-reason {
+  margin: 0;
+  padding: 10px 14px;
+  background: #f8fafc;
+  font-size: 0.85rem;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rewrite-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.diff-block {
+  padding: 14px;
+}
+
+.diff-block p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.diff-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.diff-original {
+  background: #fff5f5;
+  border-right: 1px solid #e2e8f0;
+}
+
+.diff-original .diff-label { color: #dc2626; }
+.diff-original p { color: #991b1b; }
+
+.diff-rewritten {
+  background: #f0fdf4;
+}
+
+.diff-rewritten .diff-label { color: #16a34a; }
+.diff-rewritten p { color: #166534; }
+
 @media (max-width: 600px) {
+  .rewrite-diff { grid-template-columns: 1fr; }
+  .diff-original { border-right: none; border-bottom: 1px solid #e2e8f0; }
+}
   .app { padding: 20px 16px 60px; }
   .card { padding: 24px 20px; }
   .btn-row { flex-direction: column-reverse; }

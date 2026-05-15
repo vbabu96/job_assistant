@@ -54,6 +54,10 @@ namespace JobAssistantApi.Migrations
                     b.Property<int>("ResumeId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("RewrittenSections")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Strengths")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -71,6 +75,23 @@ namespace JobAssistantApi.Migrations
                     b.HasIndex("ResumeId");
 
                     b.ToTable("ResumeAnalyses");
+                });
+
+            modelBuilder.Entity("JobAssistantApi.Data.Entities.RewrittenSection", b =>
+                {
+                    b.Property<string>("Original")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Rewritten")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.ToTable("RewrittenSection");
                 });
 
             modelBuilder.Entity("JobAssistantApi.Data.Entities.ResumeAnalysis", b =>

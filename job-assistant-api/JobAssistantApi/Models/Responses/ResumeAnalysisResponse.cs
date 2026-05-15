@@ -1,3 +1,5 @@
+using JobAssistantApi.Data.Entities;
+
 namespace JobAssistantApi.Models.Responses;
 
 public record ResumeAnalysisResponse(
@@ -6,6 +8,7 @@ public record ResumeAnalysisResponse(
     List<string> Strengths,
     List<string> Weaknesses,
     List<string> Suggestions,
+    List<RewrittenSection> RewrittenSections,
     double OverallScore,
     DateTime CreatedAt
 );

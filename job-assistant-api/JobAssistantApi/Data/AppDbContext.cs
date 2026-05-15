@@ -20,10 +20,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             v => JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions?)null) ?? new List<string>()
         );
 
-        // ValueComparer tells EF how to detect changes in the list (e.g. if you add/remove items)
         var stringListComparer = new ValueComparer<List<string>>(
             (a, b) => a != null && b != null && a.SequenceEqual(b),
             v => v.Aggregate(0, (hash, item) => HashCode.Combine(hash, item.GetHashCode())),
+            v => v.ToList()
+        );
+
+        var rewrittenSectionsConverter = new ValueConverter<List<RewrittenSection>, string>(
+            v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
+            v => JsonSerializer.Deserialize<List<RewrittenSection>>(v, (JsonSerializerOptions?)null) ?? new List<RewrittenSection>()
+        );
+
+        var rewrittenSectionsComparer = new ValueComparer<List<RewrittenSection>>(
+            (a, b) => a != null && b != null && a.Count == b.Count,
+            v => v.Count,
             v => v.ToList()
         );
 
@@ -32,6 +42,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.Property(a => a.Strengths).HasConversion(stringListConverter, stringListComparer);
             entity.Property(a => a.Weaknesses).HasConversion(stringListConverter, stringListComparer);
             entity.Property(a => a.Suggestions).HasConversion(stringListConverter, stringListComparer);
+            entity.Property(a => a.RewrittenSections).HasConversion(rewrittenSectionsConverter, rewrittenSectionsComparer);
         });
+
+        modelBuilder.Entity<RewrittenSection>().HasNoKey();
     }
 }

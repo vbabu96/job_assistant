@@ -8,6 +8,14 @@ public class ResumeAnalysis
     public List<string> Strengths { get; set; } = [];
     public List<string> Weaknesses { get; set; } = [];
     public List<string> Suggestions { get; set; } = [];
+    public List<RewrittenSection> RewrittenSections { get; set; } = [];
     public double OverallScore { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}
+
+public class RewrittenSection
+{
+    public string Original { get; set; } = string.Empty;
+    public string Rewritten { get; set; } = string.Empty;
+    public string Reason { get; set; } = string.Empty;
 }

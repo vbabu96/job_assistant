@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { uploadResume, analyzeResume } from './api';
-import type { ResumeAnalysisResponse } from './types/api';
+import type { ResumeAnalysisResponse, RewrittenSection } from './types/api';
 import './App.css';
 
 type Step = 'upload' | 'results';
@@ -159,6 +159,27 @@ export default function App() {
                 {analysis.suggestions.map((s, i) => <li key={i}>{s}</li>)}
               </ul>
             </div>
+
+            {analysis.rewrittenSections.length > 0 && (
+              <div className="result-block rewrites">
+                <h3>Rewrite Suggestions</h3>
+                {analysis.rewrittenSections.map((section: RewrittenSection, i: number) => (
+                  <div key={i} className="rewrite-card">
+                    <p className="rewrite-reason">{section.reason}</p>
+                    <div className="rewrite-diff">
+                      <div className="diff-block diff-original">
+                        <span className="diff-label">Before</span>
+                        <p>{section.original}</p>
+                      </div>
+                      <div className="diff-block diff-rewritten">
+                        <span className="diff-label">After</span>
+                        <p>{section.rewritten}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             <div className="btn-row">
               <button className="btn-primary" onClick={handleStartOver}>Start Over</button>
